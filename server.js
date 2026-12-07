@@ -1,0 +1,18 @@
+const express = require("express");
+
+const app = express();
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("MANAGER CHAT SERVER ONLINE");
+});
+
+app.get("/health", (req, res) => {
+  res.json({ status: "online" });
+});
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log("MANAGER CHAT SERVER STARTED");
+});
